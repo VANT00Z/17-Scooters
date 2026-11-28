@@ -1,9 +1,5 @@
 # 17/Scooters
 
-![Python](https://shields.io)
-![Pandas](https://shields.io)
-![Yandex Lyceum](https://shields.io)
-
 > Repository for the **Yandex Lyceum** Data Analysis specialization project.
 
 ---
