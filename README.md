@@ -16,7 +16,18 @@
 ## Repository Structure
 
 ```text
-
+..
+├── data/               # Project data directory
+│   ├── cleaned/        # Cleaned and processed data ready for analysis
+│   ├── other/          # Auxiliary files, outliers, and intermediate data
+│   └── raw/            # Raw, unprocessed source data
+├── docs/               # Project documentation
+│   └── readme.md       # Additional documentation and project notes
+├── pycode/             # Python source code
+├── .gitattributes
+├── .gitignore
+├── README.md           # Main project overview and documentation
+└── requirements.txt    # Required Python libraries and dependencies
 ```
 
 ## Getting Started
