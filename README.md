@@ -30,3 +30,7 @@
    ```bash
    pip install -r requirements.txt
    ```
+3. **Run [main (jupyter) file](https://github.com/VANT00Z/17-Scooters/blob/main/pycode/main.ipynb):**
+    ```bash
+   jupyter notebook pycode/main.ipynb
+   ```
