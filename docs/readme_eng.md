@@ -1,6 +1,6 @@
 # 17/Scooters
 
-[ru readme](/README.md)
+[🇷🇺](/README.md)
 
 > Repository for the **Yandex Lyceum** Data Analysis specialization project.
 
