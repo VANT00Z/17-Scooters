@@ -1,48 +1,47 @@
 # 17/Scooters
 
-> Repository for the **Yandex Lyceum** Data Analysis specialization project.
+[eng readme](/docs/readme_eng.md)
 
----
+> Репозиторий для проекта по специализации «Анализ данных» в **Яндекс Лицее**.
 
-## Goal
+## Цель
 
-...
+Выяснить может ли динамическое ценообразование увеличить выручку сервиса и улучшить доступность самокатов.
 
-## Tech Stack
+## Технологии
 
-* **Python 3.15** — core programming language
-* **Pandas** — data manipulation, cleaning, and tabular analysis
+* **Python 3.15** — основной язык программирования
+* **Pandas** — манипулирование данными, их очистка и табличный,описательный анализ
 
 ## Repository Structure
 
 ```text
 ..
-├── data/               # Project data directory
-│   ├── cleaned/        # Cleaned and processed data ready for analysis
-│   ├── other/          # Auxiliary files, outliers, and intermediate data
-│   └── raw/            # Raw, unprocessed source data
-├── docs/               # Project documentation
-│   └── readme.md       # Additional documentation and project notes
-├── pycode/             # Python source code
+├── data/               # Все данные(таблицы) проекта
+│   ├── cleaned/        # Очищенные данные
+│   ├── other/          # Дополнительные данные
+│   └── raw/            # Сырые (необработанные) данные
+├── docs/               # Документация проекта
+├── pycode/             # Все питон коды
 ├── .gitattributes
 ├── .gitignore
-├── README.md           # Main project overview and documentation
-└── requirements.txt    # Required Python libraries and dependencies
+├── README.md
+└── requirements.txt    # Зависимости проекта
 ```
 
-## Getting Started
+## Как запустить
 
-1. **Clone the repository:**
+1. **Склонируйте репозиторий:**
    ```bash
-   git clone https://github.com
+   git clone https://github.com/VANT00Z/17-Scooters
    ```
 
-2. **Install dependencies:**
+2. **Установите зависимости:**
    ```bash
    pip install -r requirements.txt
    ```
 
-3. **Run [main (jupyter) file](https://github.com/VANT00Z/17-Scooters/blob/main/pycode/main.ipynb):**
+3. **Запустите [исполнительный (jupyter) файл](/pycode/main.ipynb):**
     ```bash
    jupyter notebook pycode/main.ipynb
    ```
