@@ -1,6 +1,6 @@
 # 17/Scooters
 
-[eng readme](/docs/readme_eng.md)
+[🇺🇸](/docs/readme_eng.md)
 
 > Репозиторий для проекта по специализации «Анализ данных» в **Яндекс Лицее**.
 
@@ -22,7 +22,7 @@
 │   ├── other/          # Дополнительные данные
 │   └── raw/            # Сырые (необработанные) данные
 ├── docs/               # Документация проекта
-├── pycode/             # Все питон коды
+├── pycode/             # Python коды
 ├── .gitattributes
 ├── .gitignore
 ├── README.md
@@ -44,4 +44,3 @@
 3. **Запустите [исполнительный (jupyter) файл](/pycode/main.ipynb):**
     ```bash
    jupyter notebook pycode/main.ipynb
-   ```

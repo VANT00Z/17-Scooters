@@ -4,8 +4,6 @@
 
 > Repository for the **Yandex Lyceum** Data Analysis specialization project.
 
----
-
 ## Goal
 
 ...
@@ -36,7 +34,7 @@
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com
+   git clone https://github.com/VANT00Z/17-Scooters
    ```
 
 2. **Install dependencies:**
