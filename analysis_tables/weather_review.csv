@@ -1,0 +1,3 @@
+hour,temperature_c,precipitation_mm,wind_m_s,exclusion_reason
+2025-06-14 14:00:00,85.0,0.0,4.2,REVIEW: temperature_context_above_60
+2025-08-19 06:00:00,85.0,0.0,1.8,REVIEW: temperature_context_above_60

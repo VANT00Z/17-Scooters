@@ -1,0 +1,5 @@
+hour,temperature_c,precipitation_mm,wind_m_s,exclusion_reason
+2025-07-16 20:00:00,24.8,-1.0,2.9,ERROR: negative_precipitation
+2025-08-04 09:00:00,17.5,0.0,-4.0,ERROR: negative_wind_speed
+2025-07-15 09:00:00,23.9,-1.0,2.1,ERROR: negative_precipitation
+2025-05-20 02:00:00,14.9,0.0,-4.0,ERROR: negative_wind_speed
