@@ -41,6 +41,19 @@
    pip install -r requirements.txt
    ```
 
-3. **Запустите [исполнительный (jupyter) файл](/pycode/main.ipynb):**
-    ```bash
-   jupyter notebook pycode/main.ipynb
+3. **Запустите [итоговый ноутбук](pycode/final_report_analysis.ipynb).**
+   ```bash
+   jupyter notebook pycode/final_report_analysis.ipynb
+   ```
+
+Ноутбук берёт за основу готовую очистку из `analysis_tables`. Скрипт применяет точечные правки по K17 и использует результат для воронки, прогноза и тарифных расчётов. Выполните ячейки сверху вниз. Проверенные результаты уже сохранены в ноутбуке. Итоговые CSV лежат в `report_tables`. Их можно пересобрать командой:
+
+```bash
+python pycode/report_pipeline.py --out ./report_tables
+```
+
+[Итоговый отчёт Word](docs/17-Scooters-report.docx) · [Код подготовки данных](pycode/report_pipeline.py)
+
+### Ранние версии и прототипы
+
+`analysis_tables` содержит ранее подготовленные таблицы и журналы проверки. `main.ipynb`, `data_preparation.ipynb`, `descriptive_analysis.ipynb`, `hypothesis_analysis.ipynb` и `test.ipynb` отражают этапы, которые привели к итоговому расчёту. Актуальные цифры отчёта берутся из итогового ноутбука. [Ранний отчёт](docs/analysis_report.md) · [Прототипы тарифных правил](docs/pricing_pilots.md)
