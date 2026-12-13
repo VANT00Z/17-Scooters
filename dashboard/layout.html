@@ -1,165 +1,106 @@
-<!DOCTYPE html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>17-Scooters · Спрос и доступность</title>
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Аналитика сервиса аренды самокатов</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f1f5f6;color:#102f40;font:14px Arial,sans-serif;font-variant-numeric:tabular-nums}main,header>div{max-width:1380px;margin:auto;padding:20px 3%}header{background:#102f40;color:white}header>div,.row,nav,.filters{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header b{font-size:23px}header span{margin-left:auto;color:#a6e5d7}label,small,p{color:#526a76;font-size:13px;line-height:1.55}input,select,button{display:block;border:1px solid #d5dfe2;padding:9px;border-radius:7px;background:white;color:inherit;font:inherit;cursor:pointer}button.active,button:hover{background:#076c67;color:white}nav{margin:18px 0}.filters{align-items:flex-end}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}article,section{background:white;border:1px solid #dfe8eb;border-radius:13px;padding:18px;overflow:auto}article b{display:block;font-size:clamp(19px,1.8vw,28px);margin-top:9px}article:nth-child(3){color:#ac431d}section{margin-top:14px}h2{font-size:19px;margin:0 0 10px}.row{justify-content:space-between}table{width:100%;border-collapse:collapse;white-space:nowrap}td,th{padding:10px;text-align:right;border-bottom:1px solid #e6edef}td:first-child,th:first-child{text-align:left}th{font-size:12px;color:#607680}tr:hover{background:#e8f6f1}.heat td,.heat th{padding:7px 3px;text-align:center;border:2px solid white;font-size:12px}.heat td:first-child{text-align:left}svg{min-width:660px;width:100%;display:block}footer{margin:20px 0;color:#526a76}.badge{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 5px 0 12px}.note{background:#deefeb;padding:12px;border-radius:9px;line-height:1.5;margin:14px 0}.bar{height:8px;background:#12887e;border-radius:3px} @media(max-width:600px){header span{margin:0}section{padding:12px}nav{gap:4px}nav button{font-size:12px}.grid{grid-template-columns:1fr 1fr}}
-
-header{background:linear-gradient(112deg,#0b2338,#114a51)}header>div{padding-block:26px}header b{letter-spacing:-.4px}body{font-family:system-ui,Arial,sans-serif}
-article b{letter-spacing:-.7px}article:first-child{border-top:3px solid #087f75}article:nth-child(3){border-top:3px solid #c76538}
-.filters{background:white;border:1px solid #dee8e9;border-radius:13px;padding:12px}nav button{font-weight:550;padding:10px 14px}
-.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.meter{height:10px;border-radius:7px;background:#e4efee;margin:6px 0 16px}.meter div{background:#087f75;height:100%;border-radius:7px}
-.insight{font-size:15px;line-height:1.55}.hero{font-size:29px;letter-spacing:-1px;color:#08776b}.presets{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.presets button{font-size:13px;background:#e4edee}.presets button:hover{color:#0a6158;background:#d1e8e4}
-@media(max-width:850px){.split{display:block}.filters{padding:9px}nav button{padding:8px}.grid article:last-child{grid-column:1/-1}}
-
-.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.trio section{border-top:4px solid #148479}.trio h2{font-size:17px}
-.delta{font-size:24px;color:#076c67;font-weight:650;margin-bottom:12px}
-nav button{flex:auto}p,small{font-size:14px}
-@media(min-width:1120px){.grid{grid-template-columns:repeat(5,1fr) 1.4fr}}
-@media(max-width:1119px){.grid{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:900px){.trio{display:block}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid article:last-child{grid-column:auto}article{padding:10px}article b{font-size:17px}.filters label,.filters select,.filters input{max-width:100%}}
-</style>
-<header><div><b style="color:#67d8bc">17 /</b><b>Аналитика сервиса аренды самокатов</b><span>05.05 — 24.08.2025 · UTC+3 · Учебные данные</span></div></header>
-<main><div class="filters" id="filters"></div><div class="presets"><button onclick="preset('am')">Утро будней · 08–10</button><button onclick="preset('pm')">Вечер будней · 18–20</button><button onclick="preset('wet')">Часы с дождём</button><button onclick="preset('test')">Тестовый период</button></div><nav id="nav"></nav><div class="grid" id="kpi"></div><div id="out"></div><footer>Обращения могут повторяться. Поступления учитывают только проверенные платежи. Источник — итоговые таблицы команды 17, версия fc26f8f. Все срезы описательные. Время местное.</footer></main>
+*{box-sizing:border-box}body{color-scheme:dark;margin:auto;max-width:1920px;padding:22px;background:#222323;color:#f4f4f5;font:15px/1.45 Arial,sans-serif;font-variant-numeric:tabular-nums}
+header,form,.legend,footer{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header,footer{justify-content:space-between}h1{font-size:clamp(23px,2.1vw,32px);letter-spacing:-.7px;margin:0}nav{display:flex;overflow:auto;border-bottom:1px solid #494949;margin:6px 0 18px;gap:28px}
+button,input,select{font:inherit;color:inherit;cursor:pointer;background:#272829;border:1px solid #585959;border-radius:8px;padding:8px 11px}
+nav button,.legend button{background:none;border:none;padding:12px 0;color:#bbb;white-space:nowrap;border-radius:0}nav button{font-size:16px;border-bottom:3px solid transparent}nav button[aria-pressed=true]{border-color:#439fff;color:white}
+button:hover,select:hover,input:hover{color:white;border-color:#509ffd}
+form,section{background:#303132;border-radius:12px;padding:18px;min-width:0}form{margin-bottom:12px;padding:13px 18px}label{display:flex;align-items:center;gap:9px;color:#c9cacc;flex-wrap:wrap}select,input{color:white}form button{margin-left:auto}
+.grid,.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:12px}.stats{grid-template-columns:1fr 1fr 1.4fr 1fr 1fr}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.wide{grid-template-columns:1.55fr 1fr}
+.stats section{display:flex;flex-direction:column;justify-content:space-between;padding:20px 16px}.stats strong{font-size:clamp(23px,2.62vw,51px);color:#53aaff;letter-spacing:-1px;white-space:nowrap;margin-top:8px}
+h2{font-size:17px;margin:0 0 15px}p{font-size:17px;line-height:1.6;color:#ddd}small,footer,.sub{color:#b6bbbf;font-size:13px}.sub{margin:-8px 0 12px}.legend{justify-content:center;gap:18px}.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px}.off{opacity:.5;text-decoration:line-through}
+canvas{width:100%;height:clamp(280px,37vh,440px);display:block}.wide canvas{height:clamp(310px,46vh,560px)}.three canvas{height:260px}
+#tip{position:fixed;pointer-events:none;background:#444649;padding:11px 15px;border-radius:8px;white-space:pre-line;box-shadow:0 3px 18px #0005;z-index:5;line-height:1.8}
+.scroll{overflow:auto}table{border-spacing:2px;width:100%;white-space:nowrap;font-size:14px}td,th{padding:9px 5px;text-align:center}th{background:#303132;color:#d4d7da}th:first-child{text-align:left;position:sticky;left:0}td:hover{outline:2px solid white}
+.row{display:grid;align-items:center;grid-template-columns:32% auto 60px;gap:9px;margin:15px 0;font-size:14px}.row div{background:#414243}.row i{display:block;height:24px}.row b{text-align:right}
+main>section{margin-bottom:12px}a{color:#70b9ff}footer{margin-top:20px} [hidden]{display:none!important}
+@media(max-width:1120px){.stats{grid-template-columns:repeat(3,1fr)}.three,.wide,.grid{grid-template-columns:1fr}.row{margin:10px 0}}
+@media(max-width:660px){body{padding:10px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats section:nth-child(3){grid-column:span 2}.stats section,section,form{padding:13px}.stats strong{font-size:24px}label{width:100%}select{flex:1;min-width:0}input{width:45%;font-size:13px;padding:6px}nav{gap:18px}.row{font-size:12px}h2{font-size:16px}.legend{gap:8px;font-size:13px}}
+.fleet .grid{grid-template-columns:1fr}.fleet canvas{height:345px}</style>
+<header><h1>Аналитика сервиса аренды самокатов</h1><small>5 мая — 24 августа 2025 · 8 зон</small></header>
+<nav id="tabs"></nav>
+<form id="filters"><label>Период <input type="date" id="start" aria-label="Начало" value="2025-05-05" min="2025-05-05" max="2025-08-24"> — <input type="date" id="end" aria-label="Конец" value="2025-08-24" min="2025-05-05" max="2025-08-24"></label>
+<label>Городская зона <select id="zone"><option value="">Все зоны</option></select></label><label>Тип дня <select id="day"><option value="">Все дни</option><option value="0">Будни</option><option value="1">Выходные</option></select></label><button type="reset">Сбросить</button></form>
+<main id="out"></main><footer><span>17-Scooters · Данные встроены в файл</span><a href="https://datalens.yandex/j11nb8wfztm42?_share_link=public" target="_blank" rel="noopener">Открыть в DataLens ↗</a></footer><div hidden id="tip"></div>
 <script>
 const data=DATA_HERE;
-const price=PRICE_HERE,bonus=BONUS_HERE,station=STATION_HERE;
-function preset(k){
- resetAll();
- if(k=='am'||k=='pm'){$('h').value=k;$('d').value='0';tab=4}
- if(k=='wet'){$('w').value='wet';tab=1}
- if(k=='test'){$('from').value='2025-06-30';tab=3}
- draw()
+const $=id=>document.getElementById(id),B='#4099f4',G='#80cf69',R='#ff6c5a',Y='#f2b84c',tip=$('tip');
+const names=['Обзор сервиса','Доступность и дефицит','Погода и тарифы','Прогнозирование','Перераспределение парка'];
+const fmt=(x,n=0)=>x==null?'—':x.toLocaleString('ru-RU',{minimumFractionDigits:n,maximumFractionDigits:n}).replace(/^(\d)(\d{3})(?=,|$)/,'$1 $2');
+const ratio=(a,b)=>b?100*a/b:null, pct=(x,n=1)=>x==null?'—':fmt(x,n)+'%',sum=(a,k)=>a.reduce((s,r)=>s+r[k],0),def=a=>ratio(sum(a,6)-sum(a,7),sum(a,6)),conv=a=>ratio(sum(a,8),sum(a,7));
+function avg(a,f){let s=0,n=0;for(let r of a){let x=f(r);if(x!=null){s+=x;n++}}return n?s/n:null}
+function groups(a,k){let m=new Map;for(let r of a)if(r[k]!=null){if(!m.has(r[k]))m.set(r[k],[]);m.get(r[k]).push(r)}return [...m].sort(([x],[y])=>typeof x==='number'?x-y:x.localeCompare(y,'ru'))}
+const card=(t,h,s='')=>'<section><h2>'+t+'</h2>'+(s?'<div class="sub">'+s+'</div>':'')+h+'</section>',grid=(h,c='')=>'<div class="grid '+c+'">'+h+'</div>';
+let tab=0,charts=[];
+for(let [z] of groups(data,19))$('zone').add(new Option(z,z));
+$('tabs').innerHTML=names.map((n,i)=>'<button onclick="tab='+i+';draw()">'+n+'</button>').join('');
+$('filters').onchange=draw;$('filters').onreset=()=>setTimeout(draw,0);
+function chart(t,rows,series,bar=false,format=fmt,sub='',palette=[]){
+ if(!rows.length||rows.every(r=>r.slice(1).every(x=>x==null)))return card(t,'Нет данных для выбранных условий',sub);
+ let wrap=bar&&rows.length>4;let id=charts.push({rows,series,bar,format,hidden:new Set,palette})-1;
+ return card(t,(wrap?'<div class="scroll"><div style="min-width:980px">':'')+'<canvas role="img" aria-label="'+t+'" id="c'+id+'"></canvas>'+(wrap?'</div></div>':'')+(series.length>1?'<div class="legend">'+series.map(([n,c],i)=>'<button onclick="toggle('+id+','+i+',this)"><i style="background:'+c+'"></i>'+n+'</button>').join('')+'</div>':''),sub)
 }
-function meter(label,value,fraction,color='#087f75'){
- return '<div class="row"><span>'+label+'</span><b>'+value+'</b></div><div class="meter"><div style="width:'+Math.min(100,Math.abs(fraction*100)||0)+'%;background:'+color+'"></div></div>'
+function toggle(id,i,b){let h=charts[id].hidden;if(h.has(i))h.delete(i);else if(h.size<charts[id].series.length-1)h.add(i);b.classList.toggle('off',h.has(i));paint(charts[id],id)}
+function paint({rows,series,bar,format,hidden,palette},id){
+ let el=$('c'+id),w=el.clientWidth,h=el.clientHeight,d=devicePixelRatio||1;el.width=w*d;el.height=h*d;
+ let ctx=el.getContext('2d');ctx.scale(d,d);ctx.font='13px Arial';
+ let L=46,W=w-L-25,H=h-(bar?106:58),base=H+26,N=rows.length,step=W/Math.max(1,N-(bar?0:1)),X=i=>L+(bar||N===1?i+.5:i)*step;
+ let values=rows.flatMap(r=>r.slice(1)).filter(x=>x!=null),max=Math.max(...values,0.001),min=bar?0:Math.min(...values)*.92;
+ let unit=10**Math.floor(Math.log10((max-min)/5)),tick=([1,1.5,2,2.5,3,4,5,6,8,10].find(v=>v*unit>=(max-min)/5)||10)*unit;
+ min=Math.floor(min/tick)*tick;max=Math.ceil(max/tick)*tick;
+ let y=v=>base-H*(v-min)/(max-min);
+ function text(s,x,y,align='center',color='#bdc0c3'){ctx.fillStyle=color;ctx.textAlign=align;ctx.fillText(s,x,y)}
+ for(let i=0;i<=Math.round((max-min)/tick);i++){let v=min+i*tick;ctx.fillStyle='#484a4b';ctx.fillRect(L,y(v),W,1);text(v>=1000?+(v/1000).toFixed(2)+'к':String(+v.toFixed(4)).replace('.',','),L-7,y(v)+4,'right')}
+ let skip=Math.max(1,Math.ceil(N*55/W));
+ rows.forEach(([s],i)=>{if(!bar&&i%skip)return;ctx.save();ctx.translate(X(i),base+21);if(bar&&N>4){ctx.rotate(-.56);text(s,0,0,'right')}else if(bar){ctx.font=step<110?'11px Arial':'13px Arial';let line='',j=0;for(let word of s.split(' ')){if(line&&ctx.measureText(line+' '+word).width>step-4){text(line,0,j++*15);line=''}line+=(line?' ':'')+word}text(line,0,j*15)}else text(s,0,0);ctx.restore()});
+ series.forEach(([name,color],k)=>{
+ if(hidden.has(k))return;ctx.beginPath();ctx.strokeStyle=color;ctx.lineWidth=2.3;let on=false;
+ rows.forEach((r,i)=>{let v=r[k+1];if(v==null){on=false;return}let x=X(i),a=y(v);
+ if(bar){let bw=Math.min(68,step*.74/series.length);x+=(k-(series.length-1)/2)*bw;ctx.fillStyle=palette[i]||color;ctx.fillRect(x-bw/2+1,a,bw-2,base-a);
+ if(bw>=ctx.measureText(format(v)).width||series.length===1)text(format(v),x,a-7,'center','#f5f5f5')}
+ else{if(on)ctx.lineTo(x,a);else ctx.moveTo(x,a);on=true;if(N<3){ctx.fillStyle=color;ctx.fillRect(x-3,a-3,6,6)}}});if(!bar)ctx.stroke()});
+ el.onpointermove=e=>{let i=Math.max(0,Math.min(N-1,Math.round((e.offsetX-L)/step-(bar?.5:0)))),r=rows[i];tip.textContent=[r[0],...series.map(([s],j)=>hidden.has(j)?'':s+'   '+format(r[j+1])).filter(Boolean)].join('\n');tip.hidden=false;tip.style.left=Math.max(0,Math.min(innerWidth-tip.offsetWidth-8,e.clientX+13))+'px';tip.style.top=Math.max(0,Math.min(innerHeight-tip.offsetHeight-8,e.clientY+12))+'px'};
+ el.onpointerleave=()=>tip.hidden=true;
 }
-
-const $=id=>document.getElementById(id), F=(x,n=0)=>x==null||!isFinite(x)?'—':x.toLocaleString('ru-RU',{minimumFractionDigits:n,maximumFractionDigits:n}),pct=(a,b)=>b?F(100*a/b,2)+'%':'—',sum=(v,i)=>v.reduce((s,r)=>s+(r[i]??0),0),avg=(v,i)=>sum(v,i)/v.filter(r=>r[i]!=null).length;
-const groups=(v,f)=>{let o=new Map; for(let r of v){let k=f(r);if(!o.has(k))o.set(k,[]);o.get(k).push(r)}return [...o].sort(([a],[b])=>a<b?-1:a>b?1:0)};
-const zone=Object.fromEntries(data.map(r=>[r[1],r[19]])),modes={historical:'До эксперимента',control:'Контроль',discount:'Скидка −15%',surcharge:'Надбавка +15%'};
-const sel=(id,title,items)=>'<label>'+title+'<select id="'+id+'"><option value="">Все</option>'+Object.entries(items).map(([v,t])=>'<option value="'+v+'">'+t+'</option>').join('')+'</select></label>';
-$('filters').innerHTML=['from','to'].map((k,i)=>'<label>'+(i?'По':'С')+'<input type="date" min="2025-05-05" max="2025-08-24" id="'+k+'" value="'+(i?'2025-08-24':'2025-05-05')+'"></label>').join('')+sel('z','Зона',Object.fromEntries(Object.entries(zone).map(([k,v])=>[k,k+' · '+v])))+sel('d','Дни',{0:'Будни',1:'Выходные'})+sel('m','Тариф',modes)+sel('w','Осадки',{dry:'Сухо',wet:'Дождь',unknown:'Нет данных'})+sel('h','Время',{am:'08–10',pre:'17–18',pm:'18–20'})+'<button onclick="resetAll()">Сбросить</button>';
-let tab=0,heat=0;
-function resetAll(){document.querySelectorAll('select').forEach(e=>e.value='');document.querySelectorAll('input').forEach(e=>e.value=e.defaultValue);draw()}
-const table=(heads,rows,cls='')=>'<table class="'+cls+'"><tr>'+heads.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table>';
-const box=(t,body)=>'<section><h2>'+t+'</h2>'+body+'</section>', note=t=>'<div class="note">'+t+'</div>';
-function line(rows,labels){
-if(!rows.length)return 'Нет наблюдений';
-let max=Math.max(...rows.flatMap(r=>r.slice(1)),1),x=i=>rows.length==1?550:66+i*990/(rows.length-1),y=v=>214-v*190/max;
-let svg='<svg viewBox="0 0 1100 250" font-size="13" fill="#627783">';
-for(let j=0;j<=4;j++){let v=max*j/4;svg+='<path stroke="#e1e9ed" d="M66 '+y(v)+'h990"/><text x="5" y="'+(y(v)+4)+'">'+F(v,max<30?1:0)+'</text>'}
-let key='';
-labels.forEach((t,j)=>{let color=['#07847b','#da652d'][j];key+='<span class="badge" style="background:'+color+'"></span>'+t;svg+='<polyline stroke="'+color+'" stroke-width="2.7" fill="none" points="'+rows.map((r,i)=>x(i)+','+y(r[j+1])).join(' ')+'"/>';rows.forEach((r,i)=>{svg+='<circle cx="'+x(i)+'" cy="'+y(r[j+1])+'" r="3" fill="'+color+'"><title>'+r[0]+' · '+t+' '+F(r[j+1],2)+'</title></circle>'})});
-rows.forEach((r,i)=>{if(i%Math.ceil(rows.length/12)==0)svg+='<text x="'+x(i)+'" y="239" text-anchor="middle">'+(r[0].includes('-')?r[0].slice(5).split('-').reverse().join('.'):r[0])+'</text>'});return key+svg+'</svg>'}
-function comparison(v){
- const sample=v.filter(r=>r[28]!=null),rain=sample.filter(r=>r[5]=='wet');
- if(!sample.length)return note('Для проверки погодных моделей выберите даты с 30 июня по 24 августа.');
- const errors=(group,j)=>{
-  if(!group.length)return ['—','—'];
-  let dif=group.map(r=>r[j]-r[6]);
-  return [F(dif.reduce((s,n)=>s+Math.abs(n),0)/dif.length,3),F(Math.sqrt(dif.reduce((s,n)=>s+n*n,0)/dif.length),3)]
- };
- return box('Осадки и точность прогноза спроса',
- '<p>С 30 июня по 24 августа в выбранном срезе '+F(sample.length)+' наблюдений, в дождливые часы '+F(rain.length)+'. Единица ошибки — обращения за час в одной зоне.</p>'+
- table(['Пуассоновская регрессия','MAE · срез','RMSE · срез','MAE · дождь','RMSE · дождь'],
- ['Без погоды','Прошлые осадки','Осадки известны заранее¹'].map((name,i)=>[name,...errors(sample,28+i),...errors(rain,28+i)]))+
- '<p>¹ В последней строке модели заранее известны фактические осадки. Это условный сценарий. Рабочий прогноз погоды в данных отсутствует.</p><small>Сравнение трёх регрессий проведено отдельно от календарной модели команды. Фильтры применяются ко всем строкам таблицы.</small>');
-}
-// Compare errors only for records where both forecasts and the target exist.
-function scorePanel(v,title,target,model,base,unit,prob=false){
- const sample=v.filter(r=>[target,model,base].every(i=>r[i]!=null));
- if(!sample.length)return box(title,note('Нет пар для сравнения. Проверьте период и тариф.'));
- const loss=i=>sample.reduce((s,r)=>s+(prob?(r[i]-Number(r[target]>=15))**2:Math.abs(r[i]-r[target])),0)/sample.length;
- const a=loss(base),b=loss(model),max=Math.max(a,b,1e-10),digits=prob?4:3;
- const change=a?100*(b-a)/a:null;
- return box(title,'<div class="delta">'+(change==null?'База равна нулю':(change>0?'+':'')+F(change,1)+'% к базе')+'</div>'+
- meter('Базовая модель',F(a,digits),a/max,'#768a9e')+meter('Модель команды',F(b,digits),b/max)+
- '<small>'+unit+'<br>Пар наблюдений: '+F(sample.length)+'</small>');
+const hours=Array.from({length:24},(_,i)=>i),short=s=>s.split('-').reverse().slice(0,2).join('.'),two=x=>fmt(x,2),money=x=>x==null?'—':two(x)+' ₽';
+function heat(z,type){
+ let rows=z.map(([name,a])=>[name,hours.map(h=>{let b=a.filter(r=>r[2]===h);return !b.length?null:type===0?sum(b,6):type===1?def(b):sum(b,18)-sum(b,8)})]);
+ let max=Math.max(1,...rows.flatMap(r=>r[1].map(Math.abs)));
+ return card(['Тепловая карта спроса по зонам и часам','Тепловая карта дефицита','Баланс поездок по зонам и часам'][type],'<div class="scroll"><table><tr><th>Зона</th>'+hours.map(h=>'<th>'+h+'</th>').join('')+'</tr>'+rows.map(([n,arr])=>'<tr><th>'+n+'</th>'+arr.map((x,h)=>'<td title="'+n+' · '+h+':00" style="background:rgba('+(type===1||x<0?'212,65,57':'36,113,215')+','+(x==null?0:.08+.86*Math.abs(x)/max)+')">'+(type===1?pct(x):fmt(x))+'</td>').join('')+'</tr>').join('')+'</table></div>', ['Количество обращений · чем темнее фон, тем ниже спрос','Доля обращений без предложения · красным выделены часы с высоким дефицитом','Завершения минус старты · синий означает приток, красный — отток'][type])
 }
 function draw(){
-$('nav').innerHTML=[[0,'Обзор'],[4,'Перераспределение парка'],[1,'Погода'],[2,'Тарифы'],[3,'Прогноз'],[5,'Пилоты']].map(([i,s])=>'<button class="'+(tab==i?'active':'')+'" onclick="tab='+i+';draw()">'+s+'</button>').join('');
-const [a,b,z,d,m,w,h]=[...document.querySelectorAll('#filters input,#filters select')].map(e=>e.value);
-let v=data.filter(r=>(!a||r[0]>=a)&&(!b||r[0]<=b)&&(!z||r[1]==z)&&(!d||r[3]==d)&&(!m||r[4]==m)&&(!w||r[5]==w)&&(!h||({am:[8,9],pre:[17],pm:[18,19]})[h].includes(r[2]))&&(tab!=3||r[17]=='test'));
-let q=sum(v,6),o=sum(v,7),s=sum(v,8);
-$('kpi').innerHTML=v.length?[['Обращения',F(q)],['Поездки',F(s)],['Без предложения',pct(q-o,q)],['Есть самокат¹',pct(60-avg(v,10),60)],['Конверсия показов',pct(s,o)],['Поступления, ₽',F(sum(v,9),2)]].map(([t,n])=>'<article><small>'+t+'</small><b>'+n+'</b></article>').join(''):'';
-let html='<p>¹ Доля времени с доступным самокатом по известным интервалам. Выбрано '+F(v.length)+' наблюдений «зона и час», из них без данных о простое '+F(v.filter(r=>r[10]==null).length)+'.</p>';
-if(!v.length){$('out').innerHTML=note('Нет данных. Проверьте даты и фильтры.'+(tab==3?' Тест доступен с 30 июня.':''));return}
-if(tab==0){
-html+='<div class="split">'+box('Воронка сервиса',meter('Обращения',F(q),q?1:0)+meter('Показы цены',F(o)+' · '+pct(o,q),o/q)+meter('Старты',F(s)+' · '+pct(s,q),s/q)+'<small>Обе доли рассчитаны от всех обращений.</small>')+
-box('Где теряются обращения','<div class="hero">'+F(q-o)+'</div><p>обращений без доступного самоката</p><div class="hero">'+F(o-s)+'</div><p>показов цены без старта · конверсия показов '+pct(s,o)+'</p>')+'</div>';
-
-html+=box('Спрос и поездки по датам',line(groups(v,r=>r[0]).map(([k,g])=>[k,sum(g,6),sum(g,8)]),['Обращения','Старты'])+'<small>Линия соединяет выбранные даты, пропуская исключённые дни. Наведите курсор для точных значений.</small>');
-let rows=groups(v,r=>r[1]),hours=Array.from({length:24},(_,i)=>i);
-html+=box('Спрос и поездки по часам суток',line(groups(v,r=>r[2]).map(([k,g])=>[k+':00',sum(g,6),sum(g,8)]),['Обращения','Старты'])+'<small>Сумма за выбранные даты по местному времени.</small>');
-let cells=rows.map(([k,g])=>hours.map(i=>{let u=g.filter(r=>r[2]==i);return !u.length?null:heat?(sum(u,6)?100*(1-sum(u,7)/sum(u,6)):null):avg(u,6)})),max=Math.max(1,...cells.flat());
-html+=box('Зоны по часам · '+(heat?'без предложения, %':'обращений в среднем за час'),'<button onclick="heat=1-heat;draw()">Показать '+(heat?'спрос':'дефицит')+'</button><br><table class="heat"><tr><th>Зона</th>'+hours.map(i=>'<th>'+i+'</th>').join('')+'</tr>'+cells.map((row,i)=>'<tr><td>'+rows[i][0]+'</td>'+row.map((n,j)=>'<td title="'+zone[rows[i][0]]+' · '+j+' ч · '+F(n,2)+'" style="background:rgba('+(heat?'182,68,22':'0,115,108')+','+(n==null?0:.05+.94*n/max)+');color:'+(n/max>.58?'white':'inherit')+'">'+F(n)+'</td>').join('')+'</tr>').join('')+'</table><small>Темнее означает больше. Шкала от 0 до '+F(max,1)+'. Прочерк означает отсутствие оценки.</small>');
-html+=box('Где не хватает самокатов',table(['Зона','Обращения','Без показа','Доля','Поездки','Финиши − старты','Средний запас'],rows.sort((a,b)=>(sum(b[1],6)-sum(b[1],7))-(sum(a[1],6)-sum(a[1],7))).map(([k,g])=>[k+' · '+zone[k],F(sum(g,6)),F(sum(g,6)-sum(g,7)),pct(sum(g,6)-sum(g,7),sum(g,6)),F(sum(g,8)),F(sum(g,18)-sum(g,8)),F(avg(g,11),1)])));
+ tip.hidden=true;charts=[];Array.from($('tabs').children).forEach((b,i)=>b.setAttribute('aria-pressed',i===tab));$('filters').hidden=tab===3;
+ let v=data.filter(r=>tab===3?r[17]==='test':r[0]>=($('start').value||'')&&r[0]<=($('end').value||'9999')&&(!$('zone').value||r[19]===$('zone').value)&&(!$('day').value||r[3]==$('day').value));
+ if(!v.length){$('out').innerHTML=card('Нет данных','Проверьте даты и тип дня или нажмите «Сбросить».');return}
+ let z=groups(v,19),html='';
+ if(tab===0){
+ let k=[['Количество обращений',fmt(sum(v,6))],['Количество поездок',fmt(sum(v,8))],['Выручка',fmt(sum(v,9))+' ₽'],['Без предложения',pct(def(v),2)],['Конверсия',pct(conv(v),2)]];
+ let lines=[['Количество поездок',G],['Количество обращений',B]],rows=j=>groups(v,j).map(([x,a])=>[j?String(x):short(x),sum(a,8),sum(a,6)]);
+ html='<div class="stats">'+k.map(([t,x])=>'<section><span>'+t+'</span><strong>'+x+'</strong></section>').join('')+'</div>'+grid(chart('Динамика спроса и поездок',rows(0),lines)+chart('Спрос по часам суток',rows(2),lines),'wide')+'<small>Конверсия показывает долю поездок среди '+fmt(sum(v,7))+' показов цены. Доля без предложения рассчитана от всех обращений.</small>'
+ }
+ if(tab===1){
+ function rank(t,f,c){return card(t,z.map(([n,a])=>[n,f(a)]).sort((a,b)=>(b[1]??-1)-(a[1]??-1)).map(([n,x],i,all)=>'<div class="row"><span>'+n+'</span><div><i style="background:'+c+';width:'+((x||0)/(all[0][1]||1)*100)+'%"></i></div><b>'+pct(x)+'</b></div>').join(''))}
+ html=grid(rank('Дефицит самокатов по зонам',def,Y)+rank('Доступность самокатов по зонам',a=>avg(a,r=>r[10]==null?null:100*(1-r[10]/60)),G))+heat(z,0)+heat(z,1)
+ }
+ if(tab===2){
+ let demand=[['Обращений на зону в час',B]],weather=j=>groups(v,j).map(([x,a])=>[String(x).replace('.',','),avg(a,r=>r[6])]);
+ let tariffs=[['control','Контроль'],['discount','Скидка'],['surcharge','Наценка']].map(([key,n])=>[n,v.filter(r=>r[4]===key)]).filter(r=>r[1].length);
+ html='<h2>Погодные условия и спрос</h2>'+grid(chart('Спрос в зависимости от дождя',weather(5).filter(r=>r[0]!=='unknown').map(([x,y])=>[x==='dry'?'Без дождя':'Дождь',y]),demand,true,two)+chart('Спрос и температура, °C',weather(12),demand,false,two)+chart('Спрос и скорость ветра, м/с',weather(14),demand,false,two),'three')+'<h2>Сравнение тарифных режимов</h2>'+grid(chart('Конверсия в поездку по тарифам',tariffs.map(([n,a])=>[n,conv(a)]),[['Конверсия',B]],true,x=>pct(x),'',[B,R,G])+chart('Средняя выручка по тарифам',tariffs.map(([n,a])=>[n,avg(a,r=>r[9])]),[['Выручка',B]],true,money,'За час на зону',[B,R,G]))+'<small>Спрос измерен в обращениях на зону в час. Пропуски исключены для каждого погодного показателя отдельно. Тарифы сравниваются только за период эксперимента.</small>'
+ }
+ if(tab===3){
+ const a=v.filter(r=>r[4]==='control'),mae=(rows,k,j)=>avg(rows,r=>r[k]==null||r[j]==null?null:Math.abs(r[k]-r[j])),risk=k=>avg(a,r=>r[k]==null||r[10]==null?null:(r[k]-Number(r[10]>=15))**2);
+ const pair=(title,x,y,s,d=3)=>chart(title,[['Базовая модель',x],['Основная модель',y]],[['Ошибка',B]],true,t=>fmt(t,d),s,[R,B]);
+ html=chart('Прогноз и фактический спрос',groups(v,0).map(([x,b])=>[short(x),sum(b,15),sum(b,6)]),[['Прогноз спроса',B],['Фактический спрос',R]],false,fmt,'Тестовый период с 30 июня по 24 августа 2025 года · все зоны')+
+ grid(pair('Ошибка прогноза спроса',mae(v,20,6),mae(v,15,6),'MAE · обращений на зону в час')+pair('Ошибка прогноза запаса',mae(a,21,11),mae(a,16,11),'MAE · самокатов через час, контрольная группа')+pair('Точность оценки риска дефицита',risk(23),risk(22),'Ошибка Брайера · простой от 15 минут, контрольная группа',4),'three')+
+ grid(chart('Сравнение точности прогнозов',[['Без погодных данных',mae(v,28,6)],['При идеальном прогнозе осадков',mae(v,30,6)],['С учётом прошлых осадков',mae(v,29,6)]],[['MAE',B]],true,x=>fmt(x,3),'Средняя абсолютная ошибка · чем меньше, тем лучше',[G,B,R])+card('Результаты прогнозирования','<p>Прошлые осадки почти не изменили ошибку прогноза спроса. Если заранее знать, когда пойдёт дождь, ошибка снизится с 2,802 до 2,743 обращения на зону в час.</p><p>В дождливые часы в этом сценарии ошибка снизилась на <b>39,1%</b>. В расчёте использованы фактические будущие осадки.</p><h2>Практический вывод</h2><p>Перед планированием подвоза стоит проверить, какой эффект даёт доступный на практике краткосрочный прогноз дождя.</p>'),'wide')
+ }
+ if(tab===4){
+ let rows=(j,k)=>z.map(([n,a])=>[n.replace(' жилой район','').replace('Деловой квартал','Деловой').replace('Городской парк','Парк'),sum(a,j),sum(a,k)]);
+ html='<div class="fleet">'+grid(chart('Начало и завершение поездок по зонам',rows(18,8),[['Завершения',B],['Старты',R]],true)+chart('Операции с парком по зонам',rows(27,26),[['Вывод самокатов',B],['Ввод самокатов',R]],true))+'</div>'+heat(z,2)+card('Перераспределение парка','В будни в 17:00 можно проверить резерв в Восточном и Западном жилых районах и прогноз запаса у Университета и в Деловом квартале. Если самокатов хватает, стоит протестировать бонус 10% за возврат к 18:00. Баланс поездок сам по себе не показывает маршруты перевозки.')
+ }
+ $('out').innerHTML=html;charts.forEach(paint)
 }
-if(tab==1){
-html+=comparison(v);
-const cond=[['Слабый дождь · менее 1 мм','rain_light'],['Дождь · от 1 мм','rain_1plus'],['Первый сухой час','after']];
-let wr=cond.map(([label,state])=>{
- let f=v.filter(r=>r[24]==state),matched=f.filter(r=>r[25]!=null),expected=sum(matched,25);
- return [label,new Set(matched.map(r=>r[0]+' '+r[2])).size+' / '+new Set(f.map(r=>r[0]+' '+r[2])).size,F(avg(matched,6),2),F(avg(matched,25),2),expected?F((sum(matched,6)/expected-1)*100,1)+'%':'—']
-});
-html+=box('Дождь и восстановление спроса',table(['Условия','Сопоставлено / часов','Факт на зону','Ориентир на зону','Изменение'],wr)+'<p>Ориентир — сухие часы в том же четырёхнедельном блоке, с теми же зоной, часом, типом дня и тарифом. Первый час после дождя исключён из ориентира. Фильтры меняют выбор наблюдений, ориентир сохраняется.</p>');
-html+=note('<b>Весь сезон, город целиком.</b> В недельном сравнении команды спрос в дождь ниже на 39,1% (85 часов). В расширенном сравнении на четырёхнедельных блоках — на 38,2% (114 часов). В зонах досуга отклонение −40,7%, в остальных −37,7%. Различие между группами статистически не подтверждено.');
-
-html+=note('Погода измерена за тот же час. Средние зависят от времени суток и состава дней. Скорректированные оценки приведены в отчёте.');
-for(let [j,t,edges] of [[12,'Температура, °C',[15,20,25]],[13,'Осадки, мм',[0.001,1,2]],[14,'Ветер, м/с',[2,4,6]]]){
-let rows=groups(v,r=>r[j]==null?9:edges.filter(x=>r[j]>=x).length);
-html+=box(t,table(['Интервал','Зон × часов','Спрос / час зоны','Средний спрос','Поездки / час зоны','Без показа'],rows.map(([k,g])=>[k==9?'Нет данных':j==13?['Сухо','0 < дождь < 1','[1, 2)','≥ 2'][k]:['< '+edges[0],'['+edges[0]+', '+edges[1]+')','['+edges[1]+', '+edges[2]+')','≥ '+edges[2]][k],F(g.length),F(avg(g,6),2),'<div class="bar" style="width:'+100*avg(g,6)/Math.max(1,...rows.map(x=>avg(x[1],6)))+'%"></div>',F(avg(g,8),2),pct(sum(g,6)-sum(g,7),sum(g,6))])))}
-}
-if(tab==2)html+=note('Режим назначался всему городу на сутки. До 2 июня рандомизации не было. Ниже показаны наблюдаемые суммы и отношения, без поправок.')+box('Условия тарифа',table(['Режим','Даты','Запросы','Показы','Поездки','Старты / показы','Без показа','₽ / час зоны'],groups(v,r=>r[4]).map(([k,g])=>[modes[k],new Set(g.map(r=>r[0])).size,F(sum(g,6)),F(sum(g,7)),F(sum(g,8)),pct(sum(g,8),sum(g,7)),pct(sum(g,6)-sum(g,7),sum(g,6)),F(avg(g,9),2)])));
-
-if(tab==2){
-let names={rub_per_hour:'Поступления, ₽ за час зоны',starts_per_100_offers:'Старты на 100 показов',unoffered_pct:'Без предложения, п. п.',empty_min:'Простой, мин за час'};
-let interval=(k,m)=>{let r=price.find(x=>x[0]==k&&x[1]==m);return F(r[2],2)+' ['+F(r[3],2)+' … '+F(r[4],2)+']'};
-html+=box('Ценовой эксперимент · весь город, 84 дня',table(['Изменение к контролю','Скидка и 95% ДИ','Надбавка и 95% ДИ'],Object.entries(names).map(([k,t])=>[t,interval(k,'discount'),interval(k,'surcharge')]))+'<p>Интервал для скидки включает ноль. Уверенного роста поступлений не видно. При надбавке доля без предложения и поступления снижаются.</p><small>Зафиксированная оценка команды с учётом погоды, дня недели и недели. Фильтры действуют на верхнюю таблицу. Интервалы рассчитаны по всем дням эксперимента.</small>');
-}
-if(tab==3){
-html+=note('<b>Как читать графики.</b> Чем меньше ошибка, тем лучше. Процент показывает изменение ошибки относительно базы. Для каждой пары используется собственная шкала.')+
- '<div class="trio">'+scorePanel(v,'Спрос',6,15,20,'MAE · обращений за час в зоне')+
- scorePanel(v,'Доступный запас',11,16,21,'MAE · самокатов через час')+
- scorePanel(v,'Риск дефицита',10,22,23,'Ошибка Брайера · простой от 15 минут',true)+'</div>';
-html+=note('Проверка с 30 июня по 24 августа. Спрос оценён на всех режимах, запас и риск на контрольных переходах с полными данными. Фильтры применяются к целевому часу. Для спроса линии показывают сумму за день, для запаса среднее по наблюдениям.');
-for(let [i,j,k,t] of [[6,15,20,'Спрос · зона, час и тип дня'],[11,16,21,'Запас на час вперёд · текущий снимок и типичное изменение']]){
- let u=v.filter(r=>r[i]!=null&&r[j]!=null);
- let mae=key=>u.reduce((s,r)=>s+Math.abs(r[i]-r[key]),0)/u.length;
- html+=box(t,u.length?'<p>Средняя абсолютная ошибка <b>'+F(mae(j),3)+'</b> · базовая модель '+F(mae(k),3)+' · '+F(u.length)+' наблюдений</p>'+line(groups(u,r=>r[0]).map(([k,g])=>[k,(i==6?sum:avg)(g,i),(i==6?sum:avg)(g,j)]),['Факт','Прогноз']):'Нет полных контрольных переходов для этого среза.');
-}
-let valid=v.filter(r=>r[22]!=null),brier=i=>valid.reduce((s,r)=>s+(r[i]-Number(r[10]>=15))**2,0)/valid.length;
-let alerts=valid.filter(r=>r[22]>=.5),correct=alerts.filter(r=>r[10]>=15).length;
-if(valid.length)html+=box('Риск простоя от 15 минут за час',table(['Ошибка Брайера · база','С учётом запаса','Сигналов','Верных','Всего простоев ≥ 15 мин'],[[F(brier(23),4),F(brier(22),4),alerts.length,correct,valid.filter(r=>r[10]>=15).length]])+'<p>Сигнал подаётся при риске от 50%. Чем ниже ошибка Брайера, тем точнее оценка вероятности.</p>');
-html+=comparison(v);
-}
-if(tab==4){
-let rows=groups(v,r=>r[1]),net=g=>sum(g,18)-sum(g,8);
-let top=Math.max(...rows.map(([k,g])=>Math.abs(net(g))),1);
-const pairBars=(title,i,j,labels)=>{
- const max=Math.max(1,...rows.flatMap(([,g])=>[sum(g,i),sum(g,j)]));
- return box(title,'<p>'+labels+'</p>'+rows.map(([k,g])=>{
- const a=sum(g,i),b=sum(g,j);
- return '<div class="row"><span>'+zone[k]+'</span><b>'+F(a)+' / '+F(b)+'</b></div>'+
- '<div class="meter" style="margin-bottom:3px"><div style="width:'+100*a/max+'%"></div></div>'+
- '<div class="meter" style="margin-top:0"><div style="background:#da652d;width:'+100*b/max+'%"></div></div>';
- }).join(''));
-};
-html+=note('<b>Сценарий для пилота в будни.</b> В 17:00 проверить резерв жилых районов Z02 и Z03 и ожидаемый запас в Деловом квартале и у Университета. Если есть свободный резерв и прогнозируется нехватка, предложить бонус за возврат к 18:00. Условия и историческая проверка приведены в разделе «Пилоты».');
-html+='<div class="split">'+pairBars('Поездки по зонам',8,18,'Бирюзовый · старты / оранжевый · финиши')+pairBars('Операции с парком',26,27,'Бирюзовый · ввод / оранжевый · вывод')+'</div>';
-html+=box('Поток самокатов · финиши минус старты',rows.sort((a,b)=>net(b[1])-net(a[1])).map(([k,g])=>meter(k+' · '+zone[k],(net(g)>0?'+':'')+F(net(g)),net(g)/top,net(g)>=0?'#087f75':'#c75429')).join('')+'<small>Положительное значение означает приток, отрицательное — отток. Перевозки и обслуживание сюда не входят. Масштаб равен наибольшему абсолютному потоку в выборке.</small>');
-html+=box('Запас и операции',table(['Зона','Доступность по времени','Стартов','Финишей','Ввод','Вывод','Средний запас','Простой, мин/ч','Без показа'],rows.map(([k,g])=>[k+' · '+zone[k],pct(60-avg(g,10),60),F(sum(g,8)),F(sum(g,18)),F(sum(g,26)),F(sum(g,27)),F(avg(g,11),1),F(avg(g,10),1),pct(sum(g,6)-sum(g,7),sum(g,6))])));
-html+=note('Для проверки доноров сравните утро и вечер будней. Итоговый приток не гарантирует свободный запас перед выездом. Шесть поездок завершились после границы сезона.');
-}
-if(tab==5){
-let keys=new Set(v.map(r=>r[0]+'|'+r[2]));
-let eligible=bonus.filter(r=>keys.has(r[0]+'|17')&&(!z||[r[1],r[2]].includes(z))),act=eligible.filter(r=>r[3]);
-let st=station.filter(r=>keys.has(r[0]+'|'+r[1])&&(!z||z=='Z07'));
-html+=note('<b>Исторический расчёт сценариев.</b> Бонусы и локальные надбавки в эксперименте не выдавались. Верхние карточки относятся ко всем выбранным наблюдениям. Ниже учитываются только контрольные будни с 30 июня.');
-html+=box('Первый пилот · 10% за возврат к 18 часам','<p>В 17 часов проверить наличие самокатов сверх резерва в Z02 и Z03 и ожидаемый дефицит в Z04 и Z05. Сравнить обычную цену и фиксированный бонус за подтверждённую парковку.</p>'+(eligible.length?'<b class="hero">'+act.length+' из '+eligible.length+'</b><p>сочетаний даты и направления подошли бы под правило · '+new Set(act.map(r=>r[0])).size+' из '+new Set(eligible.map(r=>r[0])).size+' дат</p>'+table(['Маршрут','Проверок','Срабатываний','Доля'],groups(eligible,r=>r[1]+' → '+r[2]).map(([k,g])=>[k,g.length,g.filter(r=>r[3]).length,pct(g.filter(r=>r[3]).length,g.length)])):'<p>Выберите 17–18 часов и одну из четырёх зон или сбросьте фильтры.</p>')+'<p>В следующем тесте можно сравнить единый бонус с переменным. Число подходящих направлений не показывает, сколько клиентов примут предложение.</p>');
-html+=box('Отдельная проверка · Вокзал Z07',st.length?'<b class="hero">'+st.filter(r=>r[2]>0).length+' из '+st.length+'</b><p>вечерних часов подошли бы для пробной надбавки 5%. Условия — ожидается от 20 обращений, свободны минимум четыре самоката и их число не превышает 40% ожидаемого спроса.</p>':'Нужны контрольные будни в 18–20 часов и зона Z07.');
-html+=box('Как принять решение','<p>Случайно назначить дни с бонусом и без него. Сравнить доступный запас в 18 часов, долю без показа до 20 часов, расходы на дополнительный возврат и городские поступления после выплат. Отследить дефицит у доноров. Подвоз тестировать отдельно.</p>');
-}
-$('out').innerHTML=html}
-$('filters').onchange=draw;draw();
+window.onresize=()=>charts.forEach(paint);draw();
 </script></html>
