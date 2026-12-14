@@ -19,6 +19,8 @@ Determine whether dynamic pricing can increase service revenue and improve scoot
 - [Google drive](https://google.com)
 - [Dashboard (DataLens)](https://datalens.yandex)
 
+> If the online version of the dashboard is not working, see [README](/dashboard/README.md)
+
 ## Repository Structure
 
 ```text
