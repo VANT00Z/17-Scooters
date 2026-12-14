@@ -16,8 +16,10 @@
 ## Ссылки проекта
 
 - [Github](https://github.com/VANT00Z/17-Scooters)
-- [Google drive](https://drive.google.com/drive/folders/14XX6yjKTV4yTaTZNDwpW9nk8RhAb0vTZ?usp=sharing)
+- [Google drive](https://drive.google.com/drive/folders/1FcxnwVKjC09CXefed9fIne4r1uqw4YUZ?usp=sharing)
 - [Dashboard (DataLens)](https://datalens.yandex/j11nb8wfztm42?_share_link=public)
+
+> Если не работает онлайн версия дашборда см. [README](/dashboard/README.md)
 
 ## Структура репозитория
 
